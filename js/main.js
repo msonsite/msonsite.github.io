@@ -15,12 +15,12 @@ const projects = [
       "Een complete 360° visuele documentatie samenstellen",
       "Rapportage opstellen die de restauratieplanners direct kunnen gebruiken",
     ],
-    previewVideo: "videos/vuurtoren.mp4",
+    previewVideo: "videos/vuurtoren-web.mp4",
     images: [
-      "images/project-1/vuurtorenfoto.jpg",
-      "images/project-1/vuurtoreninspectie.jpg",
-      "images/project-1/inspectieanalyse2.png",
-      "images/project-1/inspectieanalyse1.png",
+      "images/web/project-1/vuurtorenfoto.webp",
+      "images/web/project-1/vuurtoreninspectie.webp",
+      "images/web/project-1/inspectieanalyse2.webp",
+      "images/web/project-1/inspectieanalyse1.webp",
     ],
   },
   {
@@ -37,11 +37,11 @@ const projects = [
       "Met software de exacte volumes berekenen",
       "Duidelijke rapportage met visualisaties opstellen",
     ],
-    preview: "images/project-2/previewimageproject2.png",
+    preview: "images/web/project-2/previewimageproject2.webp",
     images: [
-      "images/project-2/puntenwolk.png",
-      "images/project-2/gradientkaart.png",
-      "images/project-2/volumeberekeningen.jpg",
+      "images/web/project-2/puntenwolk.webp",
+      "images/web/project-2/gradientkaart.webp",
+      "images/web/project-2/volumeberekeningen.webp",
     ],
   },
   {
@@ -58,11 +58,11 @@ const projects = [
       "Alle leidingtracés digitaal intekenen op de luchtfoto",
       "Het plan exporteren naar DXF-formaat voor gebruik in CAD-software",
     ],
-    preview: "images/project-3/orthofoto.jpg",
+    preview: "images/web/project-3/orthofoto.webp",
     images: [
-      "images/project-3/orthofoto.jpg",
-      "images/project-3/leidingtrace.jpg",
-      "images/project-3/dxf-export.png",
+      "images/web/project-3/orthofoto.webp",
+      "images/web/project-3/leidingtrace.webp",
+      "images/web/project-3/dxf-export.webp",
     ],
   },
   {
@@ -81,15 +81,15 @@ const projects = [
       "Complete as-built documentatie van het eindresultaat",
       "Voortgangsrapportage zodat de opdrachtgever altijd op de hoogte was",
     ],
-    preview: "images/project-4/previewimageproject4.png",
+    preview: "images/web/project-4/previewimageproject4.webp",
     images: [
-      "images/project-4/beginsituatie-terrein.png",
-      "images/project-4/drone-opmeting-uitvoering.png",
-      "images/project-4/puntenwolk-terrein.png",
-      "images/project-4/oppervlakteberekeningen.png",
-      "images/project-4/volume-analyse.png",
-      "images/project-4/eindresultaat.png",
-      "images/project-4/asbuilt-plan.png",
+      "images/web/project-4/beginsituatie-terrein.webp",
+      "images/web/project-4/drone-opmeting-uitvoering.webp",
+      "images/web/project-4/puntenwolk-terrein.webp",
+      "images/web/project-4/oppervlakteberekeningen.webp",
+      "images/web/project-4/volume-analyse.webp",
+      "images/web/project-4/eindresultaat.webp",
+      "images/web/project-4/asbuilt-plan.webp",
     ],
   },
   {
@@ -106,14 +106,14 @@ const projects = [
       "Analyseren hoe het wateroppervlak veranderde en zich terugtrok",
       "Kaarten en modellen opstellen die helpen bij waterbeheerbeslissingen",
     ],
-    preview: "images/project-5/waterbeheersingbanner.jpg",
+    preview: "images/web/project-5/waterbeheersingbanner.webp",
     images: [
-      "images/project-5/2024-02-29-origineel.jpg",
-      "images/project-5/2024-02-29-opmeting.jpg",
-      "images/project-5/2024-03-25-origineel.jpg",
-      "images/project-5/2024-03-25-opmeting.jpg",
-      "images/project-5/2024-04-22-origineel.jpg",
-      "images/project-5/2024-04-22-opmeting.jpg",
+      "images/web/project-5/2024-02-29-origineel.webp",
+      "images/web/project-5/2024-02-29-opmeting.webp",
+      "images/web/project-5/2024-03-25-origineel.webp",
+      "images/web/project-5/2024-03-25-opmeting.webp",
+      "images/web/project-5/2024-04-22-origineel.webp",
+      "images/web/project-5/2024-04-22-opmeting.webp",
     ],
   },
   {
@@ -130,14 +130,14 @@ const projects = [
       "Met 3D-software automatisch alle probleemzones markeren",
       "Een visueel rapport opstellen met duidelijke aanbevelingen",
     ],
-    preview: "images/project-6/analysezone.png",
+    preview: "images/web/project-6/analysezone.webp",
     images: [
-      "images/project-6/analysezone.png",
-      "images/project-6/observatiepunten.png",
-      "images/project-6/detail-schouw.png",
-      "images/project-6/identificatie-losse-dakpannen.png",
-      "images/project-6/detail-nestvorming.png",
-      "images/project-6/detail-raam.png",
+      "images/web/project-6/analysezone.webp",
+      "images/web/project-6/observatiepunten.webp",
+      "images/web/project-6/detail-schouw.webp",
+      "images/web/project-6/identificatie-losse-dakpannen.webp",
+      "images/web/project-6/detail-nestvorming.webp",
+      "images/web/project-6/detail-raam.webp",
     ],
   },
   {
@@ -154,11 +154,11 @@ const projects = [
       "Voor elke stock het exacte volume berekenen",
       "Een overzichtelijke rapportage opstellen met duidelijke visualisaties",
     ],
-    preview: "images/project-7/header.png",
+    preview: "images/web/project-7/header.webp",
     images: [
-      "images/project-7/drone-depot.png",
-      "images/project-7/sateliet-volumes.png",
-      "images/project-7/volume-rapport.png",
+      "images/web/project-7/drone-depot.webp",
+      "images/web/project-7/sateliet-volumes.webp",
+      "images/web/project-7/volume-rapport.webp",
     ],
   },
   {
@@ -174,17 +174,17 @@ const projects = [
       "Langs de hele gevel vliegen en hoge-resolutie foto's maken volgens het grid",
       "Alle detailfoto's bundelen in een gestructureerde rapportage",
     ],
-    preview: "images/project-8/project8header.png",
+    preview: "images/web/project-8/project8header.webp",
     images: [
-      "images/project-8/foto1.jpg",
-      "images/project-8/foto2.jpg",
-      "images/project-8/foto3.jpg",
-      "images/project-8/foto4.jpg",
-      "images/project-8/foto5.jpg",
-      "images/project-8/foto6.jpg",
-      "images/project-8/foto7.jpg",
-      "images/project-8/foto8.jpg",
-      "images/project-8/foto9.jpg",
+      "images/web/project-8/foto1.webp",
+      "images/web/project-8/foto2.webp",
+      "images/web/project-8/foto3.webp",
+      "images/web/project-8/foto4.webp",
+      "images/web/project-8/foto5.webp",
+      "images/web/project-8/foto6.webp",
+      "images/web/project-8/foto7.webp",
+      "images/web/project-8/foto8.webp",
+      "images/web/project-8/foto9.webp",
     ],
   },
   {
@@ -201,8 +201,8 @@ const projects = [
       "Flexibele planning die aansluit op uw werkzaamheden",
       "Duidelijke rapportage die u direct kunt gebruiken",
     ],
-    preview: "images/assets/projectsectionbackground.png",
-    images: ["images/branding/MsOnsite%20LogoSpacing.png"],
+    preview: "images/web/cta.webp",
+    images: ["images/web/logo-color.webp"],
     cta: true,
   },
 ];
@@ -337,44 +337,42 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* --------------------------------------------------------------------------
-   Scroll reveal
+   Hero-video, WhatsApp-knop en LinkedIn
    -------------------------------------------------------------------------- */
 
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-);
-
-document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
-function sizeLinkedInEmbed() {
-  const frame = document.querySelector(".linkedin-embed-frame");
-  if (!frame) return;
-  const width = frame.getBoundingClientRect().width;
-  if (!width) return;
-  const scale = Math.min(1, width / 504);
-  frame.style.setProperty("--li-scale", String(scale));
-
-  const gallery = document.querySelector(".linkedin-gallery");
-  if (gallery && getComputedStyle(gallery).display !== "none") {
-    gallery.style.height = `${874 * scale}px`;
-  } else if (gallery) {
-    gallery.style.height = "";
-  }
+const heroVideo = document.querySelector(".hero-media video");
+if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroVideo.removeAttribute("autoplay");
+  heroVideo.pause();
 }
 
-sizeLinkedInEmbed();
-window.addEventListener("resize", sizeLinkedInEmbed);
-if ("ResizeObserver" in window) {
-  const frame = document.querySelector(".linkedin-embed-frame");
-  if (frame) new ResizeObserver(sizeLinkedInEmbed).observe(frame);
+/* De zwevende knop wijkt waar al een grote WhatsApp-knop staat: in de hero en bij contact */
+const waFloat = document.querySelector(".wa-float");
+if (waFloat) {
+  const inView = new Set();
+  const waObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+      waFloat.classList.toggle("is-away", inView.size > 0);
+    },
+    { threshold: 0.25 }
+  );
+  document.querySelectorAll(".hero, .contact").forEach((s) => waObserver.observe(s));
+}
+
+/* LinkedIn plaatst cookies: de post laadt pas na een klik van de bezoeker */
+const linkedInLoad = document.getElementById("linkedin-load");
+if (linkedInLoad) {
+  linkedInLoad.addEventListener("click", () => {
+    const frame = document.getElementById("linkedin-frame");
+    const iframe = document.createElement("iframe");
+    iframe.src = frame.dataset.src;
+    iframe.title = "LinkedIn-post van M&S Onsite";
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
+    frame.hidden = false;
+    linkedInLoad.hidden = true;
+  });
 }
 
 /* --------------------------------------------------------------------------
@@ -404,7 +402,12 @@ function projectThumb(p) {
   if (p.cta) return null;
   if (p.preview) return p.preview;
   if (p.images && p.images.length) return p.images[0];
-  return "images/assets/projectsectionbackground.png";
+  return "images/web/cta.webp";
+}
+
+/* Kleine variant (720px) voor miniaturen */
+function smallImg(src) {
+  return src.replace(/^(images\/web\/project-.*)\.webp$/, "$1-sm.webp");
 }
 
 function renderRail() {
@@ -423,7 +426,7 @@ function renderRail() {
       return `
         <button type="button" class="rail-item${i === activeIndex ? " is-active" : ""}" data-index="${i}" role="option" aria-selected="${i === activeIndex}" aria-label="${escapeHtml(p.title)}">
           <div class="rail-item-media">
-            <img src="${thumb}" alt="" loading="lazy" width="160" height="110" />
+            <img src="${smallImg(thumb)}" alt="" loading="lazy" width="160" height="110" />
           </div>
           <span class="rail-item-label">${escapeHtml(p.title)}</span>
         </button>
@@ -476,14 +479,30 @@ function updateShowcase() {
   showcaseMedia.classList.add("is-fading");
 
   if (p.cta) {
-    showcaseMedia.innerHTML = `<img src="images/assets/projectsectionbackground.png" alt="" />`;
+    showcaseMedia.innerHTML = `<img src="images/web/cta.webp" alt="" />`;
   } else if (p.previewVideo) {
-    showcaseMedia.innerHTML = `<video src="${p.previewVideo}" muted loop playsinline autoplay></video>`;
+    showcaseMedia.innerHTML = `<video src="${p.previewVideo}" poster="images/web/project-1/vuurtoren-poster.webp" muted loop playsinline preload="none"></video>`;
   } else {
     showcaseMedia.innerHTML = `<img src="${projectThumb(p)}" alt="${escapeHtml(p.title)}" />`;
   }
 
+  watchShowcaseVideo();
   renderRail();
+}
+
+/* Video pas laden en afspelen wanneer hij in beeld komt */
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !reduceMotion) target.play().catch(() => {});
+    else target.pause();
+  });
+});
+
+function watchShowcaseVideo() {
+  videoObserver.disconnect();
+  const video = showcaseMedia.querySelector("video");
+  if (video) videoObserver.observe(video);
 }
 
 function selectProject(index) {
@@ -542,6 +561,14 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
     document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
     btn.classList.add("is-active");
     setFilter(btn.dataset.filter);
+  });
+});
+
+/* Links bij de diensten openen de projecten met de juiste filter */
+document.querySelectorAll("[data-show-projects]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const btn = document.querySelector(`.filter-btn[data-filter="${link.dataset.showProjects}"]`);
+    if (btn) btn.click();
   });
 });
 
@@ -608,7 +635,7 @@ function openProjectModal(project) {
     .map(
       (src, i) => `
       <button type="button" class="modal-thumb${i === 0 ? " is-active" : ""}" data-index="${i}" aria-label="Beeld ${i + 1}">
-        <img src="${src}" alt="" loading="lazy" />
+        <img src="${smallImg(src)}" alt="" loading="lazy" />
       </button>
     `
     )
@@ -790,24 +817,29 @@ if (cookieSettingsLink) {
 
 const comparePairs = {
   water: {
-    before: "images/project-5/2024-02-29-origineel.jpg",
-    after: "images/project-5/2024-04-22-origineel.jpg",
+    before: "images/web/project-5/2024-02-29-origineel.webp",
+    after: "images/web/project-5/2024-04-22-origineel.webp",
+    zoom: 1.28,
+    origin: "38% 45%",
     beforeLabel: "Februari",
     afterLabel: "April",
     caption:
       "Monitoring waterbeheersing in Rijmenam: dezelfde locatie in februari en april. Zo ziet u hoe het water zich terugtrekt.",
   },
   sanering: {
-    before: "images/project-4/beginsituatie-terrein.png",
-    after: "images/project-4/eindresultaat.png",
+    before: "images/web/project-4/beginsituatie-terrein.webp",
+    after: "images/web/project-4/eindresultaat.webp",
     beforeLabel: "Begin",
     afterLabel: "Eind",
     caption:
       "Bodemsanering in Sint-Truiden: van beginsituatie tot eindresultaat. Duidelijke voortgang vanaf dezelfde hoogte.",
   },
   analyse: {
-    before: "images/project-5/2024-02-29-origineel.jpg",
-    after: "images/project-5/2024-02-29-opmeting.jpg",
+    before: "images/web/project-5/2024-02-29-origineel.webp",
+    after: "images/web/project-5/2024-02-29-opmeting.webp",
+    start: 34,
+    zoom: 1.28,
+    origin: "38% 45%",
     beforeLabel: "Luchtbeeld",
     afterLabel: "Analyse",
     caption:
@@ -828,6 +860,7 @@ function setBaPosition(pct) {
   const clamped = Math.min(Math.max(pct, 0), 100);
   baBefore.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
   baHandle.style.left = `${clamped}%`;
+  baSlider.setAttribute("aria-valuenow", String(Math.round(clamped)));
 }
 
 function loadComparePair(key) {
@@ -839,58 +872,36 @@ function loadComparePair(key) {
   if (beforeImg) beforeImg.src = pair.before;
   if (afterImg) afterImg.src = pair.after;
 
+  /* Inzoomen zodat de lege randen van de orthofoto buiten beeld vallen */
+  [beforeImg, afterImg].forEach((img) => {
+    if (!img) return;
+    img.style.transform = pair.zoom ? `scale(${pair.zoom})` : "";
+    img.style.transformOrigin = pair.origin || "";
+  });
+
   if (baLabelBefore) baLabelBefore.textContent = pair.beforeLabel;
   if (baLabelAfter) baLabelAfter.textContent = pair.afterLabel;
   if (compareCaption) compareCaption.textContent = pair.caption;
 
-  setBaPosition(50);
+  setBaPosition(pair.start || 50);
 }
 
 if (baSlider) {
-  setBaPosition(50);
-
-  let dragging = false;
+  loadComparePair("analyse");
 
   function pctFromEvent(e) {
     const rect = baSlider.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    return ((clientX - rect.left) / rect.width) * 100;
+    return ((e.clientX - rect.left) / rect.width) * 100;
   }
 
-  baSlider.addEventListener("mousedown", (e) => {
-    dragging = true;
+  /* Pointer events: horizontaal slepen, verticaal scrollen blijft werken op gsm */
+  baSlider.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    baSlider.setPointerCapture(e.pointerId);
     setBaPosition(pctFromEvent(e));
   });
-
-  window.addEventListener("mousemove", (e) => {
-    if (dragging) setBaPosition(pctFromEvent(e));
-  });
-
-  window.addEventListener("mouseup", () => {
-    dragging = false;
-  });
-
-  baSlider.addEventListener(
-    "touchstart",
-    (e) => {
-      dragging = true;
-      setBaPosition(pctFromEvent(e));
-    },
-    { passive: true }
-  );
-
-  baSlider.addEventListener(
-    "touchmove",
-    (e) => {
-      if (!dragging) return;
-      e.preventDefault();
-      setBaPosition(pctFromEvent(e));
-    },
-    { passive: false }
-  );
-
-  window.addEventListener("touchend", () => {
-    dragging = false;
+  baSlider.addEventListener("pointermove", (e) => {
+    if (baSlider.hasPointerCapture(e.pointerId)) setBaPosition(pctFromEvent(e));
   });
 
   baSlider.addEventListener("keydown", (e) => {
@@ -899,18 +910,16 @@ if (baSlider) {
     const current = parseFloat(baHandle.style.left) || 50;
     setBaPosition(current + (e.key === "ArrowRight" ? 4 : -4));
   });
-
-  baSlider.tabIndex = 0;
 }
 
 document.querySelectorAll(".compare-tab").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".compare-tab").forEach((tab) => {
       tab.classList.remove("is-active");
-      tab.setAttribute("aria-selected", "false");
+      tab.setAttribute("aria-pressed", "false");
     });
     btn.classList.add("is-active");
-    btn.setAttribute("aria-selected", "true");
+    btn.setAttribute("aria-pressed", "true");
     loadComparePair(btn.dataset.compare);
   });
 });
