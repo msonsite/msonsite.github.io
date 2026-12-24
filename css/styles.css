@@ -1634,7 +1634,7 @@ ul {
   .modal-gallery-counter {
     position: absolute;
     left: 50%;
-    bottom: 0.7rem;
+    top: 0.9rem;
     transform: translateX(-50%);
     padding: 0.25rem 0.55rem;
     border-radius: 999px;
