@@ -3247,3 +3247,42 @@ ul {
   object-fit: contain;
   opacity: 1;
 }
+
+/* Zwevende WhatsApp-knop */
+.wa-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 140;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.15rem 0.8rem 0.95rem;
+  background: #25d366;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1;
+  text-decoration: none;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(18, 140, 126, 0.35);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), opacity 0.3s, visibility 0.3s;
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(18, 140, 126, 0.45);
+}
+.wa-float:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}
+.wa-float svg { flex: none; }
+@media (max-width: 640px) {
+  .wa-float { right: 1rem; bottom: 1rem; padding: 0.95rem; }
+  .wa-float-label { display: none; }
+  .cookie-banner.is-visible ~ .wa-float { opacity: 0; visibility: hidden; }
+}
+@media print { .wa-float { display: none; } }
