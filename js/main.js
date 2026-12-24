@@ -768,11 +768,21 @@ if (!localStorage.getItem(COOKIE_KEY)) {
 
 document.getElementById("cookie-accept").addEventListener("click", () => {
   hideCookieBanner("accepted");
+  if (window.msConsent) window.msConsent.grant();
 });
 
 document.getElementById("cookie-reject").addEventListener("click", () => {
   hideCookieBanner("rejected");
+  if (window.msConsent) window.msConsent.deny();
 });
+
+const cookieSettingsLink = document.getElementById("cookie-settings");
+if (cookieSettingsLink) {
+  cookieSettingsLink.addEventListener("click", (e) => {
+    e.preventDefault();
+    showCookieBanner();
+  });
+}
 
 /* --------------------------------------------------------------------------
    Before / after compare slider
