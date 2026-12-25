@@ -3,9 +3,9 @@
 const projects = [
   {
     id: 1,
-    title: "Vuurtoren Inspectie",
+    title: "Vuurtoreninspectie",
+    result: "Volledige beelddocumentatie voor de restauratie",
     location: "Breskens, Nederland",
-    status: "Voltooid",
     categories: ["Inspecties"],
     description:
       "Een historische vuurtoren in Breskens die dringend geïnspecteerd moest worden, maar waar traditionele inspectiemethoden te gevaarlijk waren. Met onze drone vlogen we rondom de toren en legden elk detail vast. De restauratieplanners kregen een complete visuele documentatie die precies liet zien wat er aan de hand was, zonder dat iemand een voet op het dak hoefde te zetten.",
@@ -25,9 +25,9 @@ const projects = [
   },
   {
     id: 2,
-    title: "Volumetrische Meting",
+    title: "Volumetrische meting",
+    result: "3D-model met volumes binnen enkele uren",
     location: "Houthulst, België",
-    status: "Voltooid",
     categories: ["Opmetingen"],
     description:
       "Hoeveel zand ligt er nu eigenlijk op die hoop? In plaats van dagenlang met meetstokken rondlopen, vlogen we er even overheen. Binnen een paar uur had de klant een nauwkeurig 3D-model met exacte volumes. Transport kon direct gepland worden, zonder giswerk.",
@@ -46,9 +46,9 @@ const projects = [
   },
   {
     id: 3,
-    title: "As-Built Plan",
+    title: "As-built plan",
+    result: "Alle leidingen ingetekend, klaar voor CAD",
     location: "Hamme-Mille, België",
-    status: "Voltooid",
     categories: ["Opmetingen"],
     description:
       "Na een bodemsanering lagen er overal sleuven en leidingen door elkaar. De vraag: waar ligt alles precies? We maakten een complete luchtfoto en tekenden alle leidingtracés in. Nu heeft de opdrachtgever een helder plan dat direct gebruikt kan worden voor verdere werkzaamheden of controle.",
@@ -68,8 +68,8 @@ const projects = [
   {
     id: 4,
     title: "Bodemsanering",
+    result: "Elke fase in beeld, van begin tot as-built",
     location: "Sint-Truiden, België",
-    status: "Voltooid",
     categories: ["Werfopvolging"],
     description:
       "Tijdens een bodemsanering in Sint-Truiden volgden we het hele proces op. We begonnen met de beginsituatie, vlogen regelmatig over tijdens de werkzaamheden en eindigden met een complete as-built documentatie. Elke fase werd vastgelegd: hoeveel grond werd verplaatst, welke oppervlaktes werden behandeld, en hoe het terrein er uiteindelijk uitzag. De opdrachtgever had zo altijd een actueel beeld van de voortgang.",
@@ -94,9 +94,9 @@ const projects = [
   },
   {
     id: 5,
-    title: "Monitoring Waterbeheersing",
+    title: "Monitoring waterbeheersing",
+    result: "Drie maanden lang gevolgd hoe het water zakte",
     location: "Rijmenam, België",
-    status: "Voltooid",
     categories: ["Monitoring"],
     description:
       "Drie maanden lang monitorden we overstromingsgebieden in Rijmenam. Elke paar weken vlogen we over het gebied en zagen we precies hoe het water zich terugtrok. Door de beelden naast elkaar te leggen, ontstond er een duidelijk beeld van de waterdynamiek. Die data hielp bij het nemen van beslissingen over waterbeheer en gebiedsherstel.",
@@ -119,8 +119,8 @@ const projects = [
   {
     id: 6,
     title: "Dakinspectie",
+    result: "Losse dakpannen en schade aangeduid",
     location: "Izegem, België",
-    status: "Voltooid",
     categories: ["Inspecties"],
     description:
       "Een dak inspecteren zonder erop te moeten klimmen? We vlogen er overheen, maakten honderden foto's en stelden daar één scherpe orthofoto van samen. Onze software markeerde automatisch alle probleemzones: losse dakpannen, een beschadigd raam, zelfs nestvorming. De klant kreeg een duidelijk rapport met precies aangegeven wat er moet gebeuren, zonder dat iemand het dak op hoefde.",
@@ -142,9 +142,9 @@ const projects = [
   },
   {
     id: 7,
-    title: "Stockdepot Meting",
+    title: "Meting stockdepot",
+    result: "Alle stockvolumes binnen een dag",
     location: "Brugge, België",
-    status: "Voltooid",
     categories: ["Opmetingen"],
     description:
       "Een zand- en grinddepot in Brugge dat regelmatig geïnventariseerd moet worden. In plaats van dagenlang meten, vliegen we er even overheen. Binnen een dag heeft de klant een nauwkeurig overzicht van alle stockvolumes, met duidelijke visualisaties. Zo kunnen ze hun voorraadbeheer en planning veel beter afstemmen.",
@@ -164,8 +164,8 @@ const projects = [
   {
     id: 8,
     title: "Plaatsbeschrijving",
+    result: "Volledige gevel vastgelegd in detailfoto's",
     location: "Kruibeke, België",
-    status: "Voltooid",
     categories: ["Plaatsbeschrijving"],
     description:
       "Voor een plaatsbeschrijving in Kruibeke moest de volledige gevel gedocumenteerd worden. We vlogen systematisch langs de gevel en maakten een grid van hoge-resolutie foto's. Elke steen, elke scheur, elk detail werd vastgelegd in een complete visuele documentatie, perfect geschikt voor renovatieplanning. Na de werkzaamheden kunnen we opnieuw vliegen en direct vergelijken wat er veranderd is.",
@@ -187,24 +187,6 @@ const projects = [
       "images/web/project-8/foto9.webp",
     ],
   },
-  {
-    id: 9,
-    title: "Uw volgende project?",
-    location: "België / Nederland",
-    status: "Open",
-    categories: [],
-    description:
-      "Heeft u een project waarbij drone-opnames, inspecties of opmetingen kunnen helpen? Wij denken graag mee over de beste aanpak voor uw situatie. Van eenmalige inspecties tot langdurige monitoring: we passen onze werkwijze aan op wat u nodig heeft.",
-    tasks: [
-      "Samen uw projectbehoefte bespreken",
-      "De beste drone-aanpak voor uw situatie bepalen",
-      "Flexibele planning die aansluit op uw werkzaamheden",
-      "Duidelijke rapportage die u direct kunt gebruiken",
-    ],
-    preview: "images/web/cta.webp",
-    images: ["images/web/logo-color.webp"],
-    cta: true,
-  },
 ];
 
 /* --------------------------------------------------------------------------
@@ -214,17 +196,7 @@ const projects = [
 const header = document.getElementById("site-header");
 const navToggle = document.getElementById("nav-toggle");
 const navLinks = document.getElementById("nav-links");
-const projectsEmpty = document.getElementById("projects-empty");
-const projectShowcase = document.getElementById("project-showcase");
-const showcaseMedia = document.getElementById("showcase-media");
-const showcaseCount = document.getElementById("showcase-count");
-const showcaseMeta = document.getElementById("showcase-meta");
-const showcaseTitle = document.getElementById("showcase-title");
-const showcaseExcerpt = document.getElementById("showcase-excerpt");
-const showcaseAction = document.getElementById("showcase-action");
-const showcaseRail = document.getElementById("showcase-rail");
-const showcasePrev = document.getElementById("showcase-prev");
-const showcaseNext = document.getElementById("showcase-next");
+const projectGrid = document.getElementById("project-grid");
 const projectModal = document.getElementById("project-modal");
 const certModal = document.getElementById("cert-modal");
 const cookieBanner = document.getElementById("cookie-banner");
@@ -361,7 +333,7 @@ if (waFloat) {
 }
 
 /* --------------------------------------------------------------------------
-   Projects showcase
+   Projectenoverzicht
    -------------------------------------------------------------------------- */
 
 function escapeHtml(str) {
@@ -372,182 +344,68 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-let filteredProjects = [];
-let activeIndex = 0;
-
-function getFiltered(filter = "all") {
-  return projects.filter((p) => {
-    if (filter === "all") return true;
-    if (p.cta) return true;
-    return p.categories.includes(filter);
-  });
-}
-
-function projectThumb(p) {
-  if (p.cta) return null;
-  if (p.preview) return p.preview;
-  if (p.images && p.images.length) return p.images[0];
-  return "images/web/cta.webp";
-}
-
 /* Kleine variant (720px) voor miniaturen */
 function smallImg(src) {
   return src.replace(/^(images\/web\/project-.*)\.webp$/, "$1-sm.webp");
 }
 
-function renderRail() {
-  showcaseRail.innerHTML = filteredProjects
-    .map((p, i) => {
-      if (p.cta) {
-        return `
-          <button type="button" class="rail-item is-cta${i === activeIndex ? " is-active" : ""}" data-index="${i}" role="option" aria-selected="${i === activeIndex}" aria-label="${escapeHtml(p.title)}">
-            <div class="rail-item-media"><span>Start</span></div>
-            <span class="rail-item-label">${escapeHtml(p.title)}</span>
-          </button>
-        `;
-      }
+const PRICE_LINK =
+  "https://wa.me/32491150887?text=Hallo%2C%20ik%20wil%20graag%20een%20prijs%20voor%20een%20gelijkaardig%20project.%0A%0ALocatie%3A%20%0AWat%20ik%20wil%20weten%3A%20%0AGewenste%20datum%3A%20";
 
-      const thumb = projectThumb(p);
-      return `
-        <button type="button" class="rail-item${i === activeIndex ? " is-active" : ""}" data-index="${i}" role="option" aria-selected="${i === activeIndex}" aria-label="${escapeHtml(p.title)}">
-          <div class="rail-item-media">
-            <img src="${smallImg(thumb)}" alt="" loading="lazy" width="160" height="110" />
-          </div>
-          <span class="rail-item-label">${escapeHtml(p.title)}</span>
-        </button>
-      `;
-    })
-    .join("");
+let visibleProjects = projects;
 
-  showcaseRail.querySelectorAll(".rail-item").forEach((item) => {
-    item.addEventListener("click", () => {
-      selectProject(Number(item.dataset.index));
-    });
-  });
-
-  const active = showcaseRail.querySelector(".rail-item.is-active");
-  if (active) {
-    const left = active.offsetLeft - (showcaseRail.clientWidth - active.clientWidth) / 2;
-    showcaseRail.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }
+function mediaLabel(p) {
+  const photos = `${p.images.length} beelden`;
+  return p.previewVideo ? `Video en ${photos}` : photos;
 }
 
-function updateShowcase() {
-  const p = filteredProjects[activeIndex];
-  if (!p) return;
+function renderProjects(filter) {
+  visibleProjects = filter === "all" ? projects : projects.filter((p) => p.categories.includes(filter));
 
-  const total = filteredProjects.length;
-  showcaseCount.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  const cards = visibleProjects.map(
+    (p) => `
+      <li class="project-card">
+        <div class="project-card-media">
+          <img src="${smallImg(p.preview || p.images[0])}" alt="" loading="lazy" decoding="async" width="720" height="540" />
+          <span class="project-card-count">${mediaLabel(p)}</span>
+        </div>
+        <h3><button type="button" data-project="${p.id}" aria-haspopup="dialog">${escapeHtml(p.title)}</button></h3>
+        <p class="project-card-result">${escapeHtml(p.result)}</p>
+        <p class="project-card-place">${escapeHtml(p.location)}</p>
+      </li>`
+  );
 
-  showcasePrev.disabled = total <= 1;
-  showcaseNext.disabled = total <= 1;
-
-  const statusClass = p.cta || p.status === "Open" || p.status === "Onvoltooid" ? "open" : "";
-  const statusLabel = p.cta ? "Open" : p.status;
-  const cats = p.categories.length ? p.categories.join(" · ") : "Nieuwe opdracht";
-
-  showcaseMeta.innerHTML = `
-    <span class="project-status ${statusClass}">${escapeHtml(statusLabel)}</span>
-    <span>${escapeHtml(p.location)}</span>
-    <span>${escapeHtml(cats)}</span>
-  `;
-  showcaseTitle.textContent = p.title;
-
-  const excerpt =
-    p.description.length > 220 ? `${p.description.slice(0, 217)}…` : p.description;
-  showcaseExcerpt.textContent = excerpt;
-
-  showcaseAction.textContent = p.cta ? "Neem contact op" : "Bekijk details";
-
-  showcaseMedia.classList.remove("is-fading");
-  void showcaseMedia.offsetWidth;
-  showcaseMedia.classList.add("is-fading");
-
-  if (p.cta) {
-    showcaseMedia.innerHTML = `<img src="images/web/cta.webp" alt="" />`;
-  } else if (p.previewVideo) {
-    showcaseMedia.innerHTML = `<video src="${p.previewVideo}" poster="images/web/project-1/vuurtoren-poster.webp" muted loop playsinline preload="none"></video>`;
-  } else {
-    showcaseMedia.innerHTML = `<img src="${projectThumb(p)}" alt="${escapeHtml(p.title)}" />`;
+  if (filter !== "all") {
+    cards.push(`
+      <li class="project-ask">
+        <h3>Een gelijkaardig project?</h3>
+        <p>Stuur de locatie en wat u wilt weten, dan bekijken we de aanpak en de prijs.</p>
+        <a class="btn btn-primary" href="${PRICE_LINK}" target="_blank" rel="noopener noreferrer">Vraag een prijs</a>
+      </li>`);
   }
 
-  watchShowcaseVideo();
-  renderRail();
+  projectGrid.innerHTML = cards.join("");
 }
 
-/* Video pas laden en afspelen wanneer hij in beeld komt */
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const videoObserver = new IntersectionObserver((entries) => {
-  entries.forEach(({ target, isIntersecting }) => {
-    if (isIntersecting && !reduceMotion) target.play().catch(() => {});
-    else target.pause();
-  });
+projectGrid.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-project]");
+  if (btn) openProjectModal(projects.find((p) => p.id === Number(btn.dataset.project)));
 });
-
-function watchShowcaseVideo() {
-  videoObserver.disconnect();
-  const video = showcaseMedia.querySelector("video");
-  if (video) videoObserver.observe(video);
-}
-
-function selectProject(index) {
-  if (!filteredProjects.length) return;
-  activeIndex = ((index % filteredProjects.length) + filteredProjects.length) % filteredProjects.length;
-  updateShowcase();
-}
-
-function setFilter(filter) {
-  filteredProjects = getFiltered(filter);
-  const empty = !filteredProjects.some((p) => !p.cta) && filter !== "all";
-
-  projectsEmpty.classList.toggle("is-visible", empty);
-  projectShowcase.classList.toggle("is-hidden", empty);
-
-  if (empty) return;
-
-  activeIndex = 0;
-  updateShowcase();
-}
-
-showcasePrev.addEventListener("click", () => selectProject(activeIndex - 1));
-showcaseNext.addEventListener("click", () => selectProject(activeIndex + 1));
-
-showcaseAction.addEventListener("click", () => {
-  const p = filteredProjects[activeIndex];
-  if (!p) return;
-  if (p.cta) {
-    document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-  openProjectModal(p);
-});
-
-/* Swipe on media (mobile) */
-let touchStartX = 0;
-showcaseMedia.addEventListener(
-  "touchstart",
-  (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  },
-  { passive: true }
-);
-showcaseMedia.addEventListener(
-  "touchend",
-  (e) => {
-    const dx = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(dx) < 50) return;
-    selectProject(dx < 0 ? activeIndex + 1 : activeIndex - 1);
-  },
-  { passive: true }
-);
 
 document.querySelectorAll(".filter-btn").forEach((btn) => {
+  const filter = btn.dataset.filter;
+  const total = filter === "all" ? projects.length : projects.filter((p) => p.categories.includes(filter)).length;
+  btn.insertAdjacentHTML("beforeend", ` <span class="filter-count">${total}</span>`);
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("is-active"));
-    btn.classList.add("is-active");
-    setFilter(btn.dataset.filter);
+    document.querySelectorAll(".filter-btn").forEach((b) => {
+      b.classList.toggle("is-active", b === btn);
+      b.setAttribute("aria-pressed", String(b === btn));
+    });
+    renderProjects(filter);
   });
 });
+
+renderProjects("all");
 
 /* Links bij de diensten openen de projecten met de juiste filter */
 document.querySelectorAll("[data-show-projects]").forEach((link) => {
@@ -557,7 +415,6 @@ document.querySelectorAll("[data-show-projects]").forEach((link) => {
   });
 });
 
-setFilter("all");
 
 /* --------------------------------------------------------------------------
    Project modal
@@ -565,6 +422,7 @@ setFilter("all");
 
 let activeMediaIndex = 0;
 let activeProject = null;
+const modalNext = document.getElementById("modal-next");
 const modalGalleryPrev = document.getElementById("modal-gallery-prev");
 const modalGalleryNext = document.getElementById("modal-gallery-next");
 const modalGalleryCounter = document.getElementById("modal-gallery-counter");
@@ -576,7 +434,7 @@ function setGalleryMedia(project, index) {
   const src = project.images[index];
 
   if (index === 0 && project.previewVideo) {
-    main.innerHTML = `<video src="${project.previewVideo}" controls playsinline muted loop preload="metadata"></video>`;
+    main.innerHTML = `<video src="${project.previewVideo}" controls autoplay playsinline muted loop poster="images/web/project-1/vuurtoren-poster.webp"></video>`;
   } else {
     main.innerHTML = `<img src="${src}" alt="${escapeHtml(project.title)}, beeld ${index + 1}" />`;
   }
@@ -606,14 +464,16 @@ function openProjectModal(project) {
   const thumbs = document.getElementById("modal-thumbs");
 
   const chips = [
-    `<span class="modal-chip status">${escapeHtml(project.status)}</span>`,
     `<span class="modal-chip">${escapeHtml(project.location)}</span>`,
     ...project.categories.map((c) => `<span class="modal-chip">${escapeHtml(c)}</span>`),
   ];
   meta.innerHTML = chips.join("");
 
   title.textContent = project.title;
+  document.getElementById("modal-result").textContent = project.result;
   desc.textContent = project.description;
+  document.querySelector(".modal-body-main").scrollTop = 0;
+  projectModal.querySelector(".project-dialog").scrollTop = 0;
   tasks.innerHTML = project.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
 
   thumbs.innerHTML = project.images
@@ -633,7 +493,13 @@ function openProjectModal(project) {
   });
 
   setGalleryMedia(project, 0);
-  openModal(projectModal);
+
+  const next = visibleProjects[(visibleProjects.indexOf(project) + 1) % visibleProjects.length];
+  modalNext.hidden = next === project;
+  modalNext.querySelector("span").textContent = next.title;
+  modalNext.onclick = () => openProjectModal(next);
+
+  if (!projectModal.classList.contains("is-open")) openModal(projectModal);
 }
 
 modalGalleryPrev.addEventListener("click", () => {

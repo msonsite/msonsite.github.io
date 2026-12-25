@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#0b3a42" />
   <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261225c" />
+  <link rel="stylesheet" href="css/styles.css?v=20261225d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -181,48 +181,19 @@
       <div class="container">
         <header class="section-header">
           <h2 class="section-title">Projecten</h2>
-          <p class="section-lead">Kies een project en bekijk de aanpak, beelden en resultaten.</p>
+          <p class="section-lead">Klik op een project voor de beelden en de aanpak.</p>
         </header>
 
-        <div class="project-filters" role="group" aria-label="Filter projecten">
-          <button class="filter-btn is-active" data-filter="all">Alle</button>
-          <button class="filter-btn" data-filter="Inspecties">Inspecties</button>
-          <button class="filter-btn" data-filter="Monitoring">Monitoring</button>
-          <button class="filter-btn" data-filter="Opmetingen">Opmetingen</button>
-          <button class="filter-btn" data-filter="Plaatsbeschrijving">Plaatsbeschrijving</button>
-          <button class="filter-btn" data-filter="Werfopvolging">Werfopvolging</button>
+        <div class="project-filters" role="group" aria-label="Filter projecten op dienst">
+          <button type="button" class="filter-btn is-active" aria-pressed="true" data-filter="all">Alle</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="Opmetingen">Opmetingen</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="Inspecties">Inspecties</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="Monitoring">Monitoring</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="Werfopvolging">Werfopvolging</button>
+          <button type="button" class="filter-btn" aria-pressed="false" data-filter="Plaatsbeschrijving">Plaatsbeschrijving</button>
         </div>
 
-        <div class="project-showcase" id="project-showcase">
-          <div class="showcase-stage">
-            <div class="showcase-media" id="showcase-media"></div>
-            <div class="showcase-panel">
-              <div class="showcase-panel-top">
-                <span class="showcase-count" id="showcase-count"></span>
-                <div class="showcase-nav" aria-label="Projectnavigatie">
-                  <button type="button" class="showcase-nav-btn" id="showcase-prev" aria-label="Vorig project">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-                  </button>
-                  <button type="button" class="showcase-nav-btn" id="showcase-next" aria-label="Volgend project">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="showcase-meta" id="showcase-meta"></div>
-              <h3 class="showcase-title" id="showcase-title"></h3>
-              <p class="showcase-excerpt" id="showcase-excerpt"></p>
-              <div class="showcase-actions">
-                <button type="button" class="btn btn-primary" id="showcase-action">Bekijk details</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="showcase-rail-wrap">
-            <div class="showcase-rail" id="showcase-rail" role="listbox" aria-label="Kies een project"></div>
-          </div>
-        </div>
-
-        <p class="projects-empty" id="projects-empty">Geen projecten gevonden voor deze categorie</p>
+        <ul class="project-grid" id="project-grid"></ul>
       </div>
     </section>
 
@@ -387,6 +358,7 @@
           <div class="modal-body-main">
             <div class="modal-meta" id="modal-meta"></div>
             <h2 class="modal-title" id="modal-title"></h2>
+            <p class="modal-result" id="modal-result"></p>
             <p class="modal-desc" id="modal-desc"></p>
             <div class="modal-approach">
               <h3 class="modal-subtitle">Aanpak</h3>
@@ -395,6 +367,7 @@
           </div>
           <div class="modal-body-cta">
             <a href="#contact" class="btn btn-primary modal-contact-btn">Neem contact op</a>
+            <button type="button" class="modal-next" id="modal-next">Volgend project: <span></span></button>
           </div>
         </div>
       </div>
@@ -436,6 +409,6 @@
     <span class="wa-float-label">WhatsApp</span>
   </a>
 
-<script src="js/main.js?v=20261225c"></script>
+<script src="js/main.js?v=20261225d"></script>
 </body>
 </html>
