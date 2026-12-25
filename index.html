@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#0b3a42" />
   <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/styles.css?v=20261225d" />
+  <link rel="stylesheet" href="css/styles.css?v=20261225e" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -339,35 +339,30 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
 
-      <div class="project-dialog-layout">
-        <div class="modal-gallery">
-          <div class="modal-gallery-main" id="modal-gallery-main"></div>
-          <div class="modal-gallery-controls">
-            <button type="button" class="modal-gallery-nav" id="modal-gallery-prev" aria-label="Vorig beeld">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-            </button>
-            <span class="modal-gallery-counter" id="modal-gallery-counter"></span>
-            <button type="button" class="modal-gallery-nav" id="modal-gallery-next" aria-label="Volgend beeld">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-            </button>
+      <div class="case">
+        <div class="case-media">
+          <div class="stage">
+            <div class="stage-media" id="stage-media"></div>
+            <button type="button" class="stage-nav stage-prev" id="stage-prev" aria-label="Vorig beeld"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" class="stage-nav stage-next" id="stage-next" aria-label="Volgend beeld"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            <button type="button" class="stage-zoom" id="stage-zoom">Vergroot</button>
           </div>
-          <div class="modal-thumbs" id="modal-thumbs"></div>
+          <p class="stage-info" aria-live="polite"><span id="stage-caption"></span> <span id="stage-counter"></span></p>
+          <div class="stage-thumbs" id="stage-thumbs"></div>
         </div>
 
-        <div class="modal-body">
-          <div class="modal-body-main">
-            <div class="modal-meta" id="modal-meta"></div>
-            <h2 class="modal-title" id="modal-title"></h2>
-            <p class="modal-result" id="modal-result"></p>
-            <p class="modal-desc" id="modal-desc"></p>
-            <div class="modal-approach">
-              <h3 class="modal-subtitle">Aanpak</h3>
-              <ol class="modal-tasks" id="modal-tasks"></ol>
-            </div>
+        <div class="case-side">
+          <div class="case-text">
+            <p class="case-meta" id="modal-meta"></p>
+            <h2 class="case-title" id="modal-title"></h2>
+            <p class="case-result" id="modal-result"></p>
+            <p class="case-desc" id="modal-desc"></p>
+            <h3>Onze aanpak</h3>
+            <ul class="case-tasks" id="modal-tasks"></ul>
           </div>
-          <div class="modal-body-cta">
-            <a href="#contact" class="btn btn-primary modal-contact-btn">Neem contact op</a>
-            <button type="button" class="modal-next" id="modal-next">Volgend project: <span></span></button>
+          <div class="case-actions">
+            <a class="btn btn-primary" id="modal-price" href="https://wa.me/32491150887" target="_blank" rel="noopener noreferrer">Vraag een prijs</a>
+            <button type="button" class="case-next" id="modal-next">Volgend project: <span></span></button>
           </div>
         </div>
       </div>
@@ -409,6 +404,6 @@
     <span class="wa-float-label">WhatsApp</span>
   </a>
 
-<script src="js/main.js?v=20261225d"></script>
+<script src="js/main.js?v=20261225e"></script>
 </body>
 </html>

@@ -19,14 +19,21 @@ const projects = [
     images: [
       "images/web/project-1/vuurtorenfoto.webp",
       "images/web/project-1/vuurtoreninspectie.webp",
-      "images/web/project-1/inspectieanalyse2.webp",
-      "images/web/project-1/inspectieanalyse1.webp",
+      "images/web/project-1/inspectieanalyse2-foto.webp",
+      "images/web/project-1/inspectieanalyse1-foto.webp",
+    ],
+    captions: [
+      "Vlucht rond de vuurtoren",
+      "Overzicht vanuit de lucht",
+      "Koepel en windwijzer van dichtbij",
+      "Aandachtspunt aangeduid op de foto",
+      "Hetzelfde punt in detail"
     ],
   },
   {
     id: 2,
     title: "Volumetrische meting",
-    result: "3D-model met volumes binnen enkele uren",
+    result: "1.595 m³ in twee hopen, berekend binnen enkele uren",
     location: "Houthulst, België",
     categories: ["Opmetingen"],
     description:
@@ -42,6 +49,11 @@ const projects = [
       "images/web/project-2/puntenwolk.webp",
       "images/web/project-2/gradientkaart.webp",
       "images/web/project-2/volumeberekeningen.webp",
+    ],
+    captions: [
+      "3D-puntenwolk van de twee hopen",
+      "Hoogtekaart in kleur",
+      "Berekend volume per hoop"
     ],
   },
   {
@@ -63,6 +75,11 @@ const projects = [
       "images/web/project-3/orthofoto.webp",
       "images/web/project-3/leidingtrace.webp",
       "images/web/project-3/dxf-export.webp",
+    ],
+    captions: [
+      "Orthofoto van het terrein",
+      "Leidingtracés ingetekend",
+      "Export voor CAD (DXF)"
     ],
   },
   {
@@ -91,11 +108,20 @@ const projects = [
       "images/web/project-4/eindresultaat.webp",
       "images/web/project-4/asbuilt-plan.webp",
     ],
+    captions: [
+      "Beginsituatie",
+      "Opmeting tijdens de uitvoering",
+      "Oppervlakte per zone",
+      "Oppervlakteberekening per vak",
+      "Volumeanalyse per vak",
+      "Eindresultaat",
+      "As-built plan"
+    ],
   },
   {
     id: 5,
     title: "Monitoring waterbeheersing",
-    result: "Drie maanden lang gevolgd hoe het water zakte",
+    result: "6,7 hectare overstromingsgebied, drie maanden gevolgd",
     location: "Rijmenam, België",
     categories: ["Monitoring"],
     description:
@@ -114,6 +140,14 @@ const projects = [
       "images/web/project-5/2024-03-25-opmeting.webp",
       "images/web/project-5/2024-04-22-origineel.webp",
       "images/web/project-5/2024-04-22-opmeting.webp",
+    ],
+    captions: [
+      "29 februari: luchtbeeld",
+      "29 februari: overstromingsgebied afgebakend",
+      "25 maart: luchtbeeld",
+      "25 maart: opmeting",
+      "22 april: luchtbeeld",
+      "22 april: resterend water opgemeten"
     ],
   },
   {
@@ -134,16 +168,24 @@ const projects = [
     images: [
       "images/web/project-6/analysezone.webp",
       "images/web/project-6/observatiepunten.webp",
-      "images/web/project-6/detail-schouw.webp",
-      "images/web/project-6/identificatie-losse-dakpannen.webp",
-      "images/web/project-6/detail-nestvorming.webp",
-      "images/web/project-6/detail-raam.webp",
+      "images/web/project-6/detail-schouw-foto.webp",
+      "images/web/project-6/identificatie-losse-dakpannen-foto.webp",
+      "images/web/project-6/detail-nestvorming-foto.webp",
+      "images/web/project-6/detail-raam-foto.webp",
+    ],
+    captions: [
+      "Geanalyseerd dakvlak",
+      "Orthofoto van het dak",
+      "Schouw",
+      "Losse dakpannen aan de goot",
+      "Nestvorming",
+      "Dakraam"
     ],
   },
   {
     id: 7,
     title: "Meting stockdepot",
-    result: "Alle stockvolumes binnen een dag",
+    result: "Ruim 58.000 m³ in 42 stocks, binnen een dag in kaart",
     location: "Brugge, België",
     categories: ["Opmetingen"],
     description:
@@ -159,6 +201,11 @@ const projects = [
       "images/web/project-7/drone-depot.webp",
       "images/web/project-7/sateliet-volumes.webp",
       "images/web/project-7/volume-rapport.webp",
+    ],
+    captions: [
+      "3D-puntenwolk van het depot",
+      "Elke stock afgelijnd",
+      "Volumerapport per stock"
     ],
   },
   {
@@ -185,6 +232,17 @@ const projects = [
       "images/web/project-8/foto7.webp",
       "images/web/project-8/foto8.webp",
       "images/web/project-8/foto9.webp",
+    ],
+    captions: [
+      "Dakpannen en gevelrand",
+      "Nok",
+      "Topgevel met regengoot",
+      "Gevel onder de dakrand",
+      "Gevelvlak",
+      "Regenpijp en bestrating",
+      "Raamopening en plint",
+      "Betonnen rand aan de achterzijde",
+      "Waterloop naast het gebouw"
     ],
   },
 ];
@@ -355,8 +413,8 @@ const PRICE_LINK =
 let visibleProjects = projects;
 
 function mediaLabel(p) {
-  const photos = `${p.images.length} beelden`;
-  return p.previewVideo ? `Video en ${photos}` : photos;
+  const photos = `${p.images.length} foto's`;
+  return p.previewVideo ? `Video en ${photos}` : `${p.images.length} beelden`;
 }
 
 function renderProjects(filter) {
@@ -422,135 +480,108 @@ document.querySelectorAll("[data-show-projects]").forEach((link) => {
 
 let activeMediaIndex = 0;
 let activeProject = null;
+const projectDialog = projectModal.querySelector(".project-dialog");
+const stage = document.getElementById("stage-media");
+const stageCaption = document.getElementById("stage-caption");
+const stageCounter = document.getElementById("stage-counter");
+const stageZoom = document.getElementById("stage-zoom");
+const stageThumbs = document.getElementById("stage-thumbs");
 const modalNext = document.getElementById("modal-next");
-const modalGalleryPrev = document.getElementById("modal-gallery-prev");
-const modalGalleryNext = document.getElementById("modal-gallery-next");
-const modalGalleryCounter = document.getElementById("modal-gallery-counter");
+const modalPrice = document.getElementById("modal-price");
 
-function setGalleryMedia(project, index) {
-  activeMediaIndex = index;
-  const main = document.getElementById("modal-gallery-main");
-  const total = project.images.length;
-  const src = project.images[index];
+/* Video eerst, daarna alle beelden */
+function projectMedia(p) {
+  const images = p.images.map((src) => ({ src }));
+  return p.previewVideo ? [{ src: "images/web/project-1/vuurtoren-poster.webp", video: p.previewVideo }, ...images] : images;
+}
 
-  if (index === 0 && project.previewVideo) {
-    main.innerHTML = `<video src="${project.previewVideo}" controls autoplay playsinline muted loop poster="images/web/project-1/vuurtoren-poster.webp"></video>`;
-  } else {
-    main.innerHTML = `<img src="${src}" alt="${escapeHtml(project.title)}, beeld ${index + 1}" />`;
-  }
+function setGalleryMedia(index) {
+  const media = projectMedia(activeProject);
+  activeMediaIndex = (index + media.length) % media.length;
+  const item = media[activeMediaIndex];
+  const caption = activeProject.captions[activeMediaIndex];
 
-  modalGalleryCounter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-  modalGalleryPrev.disabled = total <= 1;
-  modalGalleryNext.disabled = total <= 1;
+  stage.innerHTML = item.video
+    ? `<video src="${item.video}" poster="${item.src}" controls autoplay playsinline muted loop aria-label="${escapeHtml(caption)}"></video>`
+    : `<img src="${item.src}" alt="${escapeHtml(caption)}" />`;
+  stageCaption.textContent = caption;
+  stageCounter.textContent = `${activeMediaIndex + 1} van ${media.length}`;
+  stageZoom.hidden = Boolean(item.video);
 
-  document.querySelectorAll(".modal-thumb").forEach((thumb, i) => {
-    thumb.classList.toggle("is-active", i === index);
+  stageThumbs.querySelectorAll("button").forEach((thumb, i) => {
+    thumb.setAttribute("aria-current", String(i === activeMediaIndex));
+    if (i === activeMediaIndex) {
+      const left = thumb.offsetLeft - (stageThumbs.clientWidth - thumb.clientWidth) / 2;
+      stageThumbs.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+    }
   });
+}
 
-  const activeThumb = document.querySelector(".modal-thumb.is-active");
-  if (activeThumb) {
-    const thumbs = document.getElementById("modal-thumbs");
-    const left = activeThumb.offsetLeft - (thumbs.clientWidth - activeThumb.clientWidth) / 2;
-    thumbs.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }
+function setZoom(on) {
+  projectDialog.classList.toggle("is-zoomed", on);
+  stageZoom.textContent = on ? "Verklein" : "Vergroot";
 }
 
 function openProjectModal(project) {
   activeProject = project;
-  const meta = document.getElementById("modal-meta");
-  const title = document.getElementById("modal-title");
-  const desc = document.getElementById("modal-desc");
-  const tasks = document.getElementById("modal-tasks");
-  const thumbs = document.getElementById("modal-thumbs");
+  setZoom(false);
 
-  const chips = [
-    `<span class="modal-chip">${escapeHtml(project.location)}</span>`,
-    ...project.categories.map((c) => `<span class="modal-chip">${escapeHtml(c)}</span>`),
-  ];
-  meta.innerHTML = chips.join("");
-
-  title.textContent = project.title;
+  document.getElementById("modal-meta").textContent = `${project.categories[0]} in ${project.location}`;
+  document.getElementById("modal-title").textContent = project.title;
   document.getElementById("modal-result").textContent = project.result;
-  desc.textContent = project.description;
-  document.querySelector(".modal-body-main").scrollTop = 0;
-  projectModal.querySelector(".project-dialog").scrollTop = 0;
-  tasks.innerHTML = project.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
+  document.getElementById("modal-desc").textContent = project.description;
+  document.getElementById("modal-tasks").innerHTML = project.tasks.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
 
-  thumbs.innerHTML = project.images
+  stageThumbs.innerHTML = projectMedia(project)
     .map(
-      (src, i) => `
-      <button type="button" class="modal-thumb${i === 0 ? " is-active" : ""}" data-index="${i}" aria-label="Beeld ${i + 1}">
-        <img src="${smallImg(src)}" alt="" loading="lazy" />
-      </button>
-    `
+      (m, i) => `
+      <button type="button" data-index="${i}" class="${m.video ? "is-video" : ""}" aria-label="${escapeHtml(project.captions[i])}">
+        <img src="${smallImg(m.src)}" alt="" loading="lazy" />
+      </button>`
     )
     .join("");
 
-  thumbs.querySelectorAll(".modal-thumb").forEach((thumb) => {
-    thumb.addEventListener("click", () => {
-      setGalleryMedia(project, Number(thumb.dataset.index));
-    });
-  });
+  setGalleryMedia(0);
 
-  setGalleryMedia(project, 0);
+  const message = `Hallo, ik zag uw project "${project.title}" en wil graag een prijs voor iets gelijkaardigs.\n\nLocatie: \nWat ik wil weten: `;
+  modalPrice.href = `https://wa.me/32491150887?text=${encodeURIComponent(message)}`;
 
   const next = visibleProjects[(visibleProjects.indexOf(project) + 1) % visibleProjects.length];
   modalNext.hidden = next === project;
   modalNext.querySelector("span").textContent = next.title;
   modalNext.onclick = () => openProjectModal(next);
 
+  projectDialog.scrollTop = 0;
+  projectModal.querySelector(".case-text").scrollTop = 0;
   if (!projectModal.classList.contains("is-open")) openModal(projectModal);
 }
 
-modalGalleryPrev.addEventListener("click", () => {
-  if (!activeProject) return;
-  const next = (activeMediaIndex - 1 + activeProject.images.length) % activeProject.images.length;
-  setGalleryMedia(activeProject, next);
+stageThumbs.addEventListener("click", (e) => {
+  const thumb = e.target.closest("[data-index]");
+  if (thumb) setGalleryMedia(Number(thumb.dataset.index));
+});
+document.getElementById("stage-prev").addEventListener("click", () => setGalleryMedia(activeMediaIndex - 1));
+document.getElementById("stage-next").addEventListener("click", () => setGalleryMedia(activeMediaIndex + 1));
+stageZoom.addEventListener("click", () => setZoom(!projectDialog.classList.contains("is-zoomed")));
+stage.addEventListener("click", (e) => {
+  if (e.target.tagName === "IMG" && window.innerWidth > 860) setZoom(!projectDialog.classList.contains("is-zoomed"));
 });
 
-modalGalleryNext.addEventListener("click", () => {
-  if (!activeProject) return;
-  const next = (activeMediaIndex + 1) % activeProject.images.length;
-  setGalleryMedia(activeProject, next);
-});
-
-/* Swipe through modal gallery on mobile */
-let modalTouchStartX = 0;
-const modalGalleryMain = document.getElementById("modal-gallery-main");
-modalGalleryMain.addEventListener(
-  "touchstart",
-  (e) => {
-    modalTouchStartX = e.changedTouches[0].screenX;
-  },
-  { passive: true }
-);
-modalGalleryMain.addEventListener(
-  "touchend",
-  (e) => {
-    if (!activeProject || activeProject.images.length < 2) return;
-    const dx = e.changedTouches[0].screenX - modalTouchStartX;
-    if (Math.abs(dx) < 45) return;
-    const next =
-      dx < 0
-        ? (activeMediaIndex + 1) % activeProject.images.length
-        : (activeMediaIndex - 1 + activeProject.images.length) % activeProject.images.length;
-    setGalleryMedia(activeProject, next);
-  },
-  { passive: true }
-);
-
-document.querySelectorAll(".modal-contact-btn").forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    e.preventDefault();
-    closeModal(projectModal);
-    setTimeout(() => {
-      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-    }, 320);
-  });
-});
+/* Vegen op gsm */
+let stageTouchX = 0;
+stage.addEventListener("touchstart", (e) => { stageTouchX = e.changedTouches[0].clientX; }, { passive: true });
+stage.addEventListener("touchend", (e) => {
+  const dx = e.changedTouches[0].clientX - stageTouchX;
+  if (Math.abs(dx) > 45) setGalleryMedia(activeMediaIndex + (dx < 0 ? 1 : -1));
+}, { passive: true });
 
 let modalScrollY = 0;
 let modalTrigger = null;
+
+/* Houdt de focus in het venster zolang het open is */
+function setPageInert(on) {
+  document.querySelectorAll("body > header, body > main, body > footer").forEach((el) => { el.inert = on; });
+}
 
 function openModal(modal) {
   if (typeof closeMenu === "function") closeMenu();
@@ -559,6 +590,7 @@ function openModal(modal) {
   modal.hidden = false;
   requestAnimationFrame(() => modal.classList.add("is-open"));
   document.body.classList.add("modal-open");
+  setPageInert(true);
   document.body.style.top = `-${modalScrollY}px`;
   const closeBtn = modal.querySelector(".modal-close");
   if (closeBtn instanceof HTMLElement) {
@@ -571,6 +603,7 @@ function closeModal(modal) {
   const trigger = modalTrigger;
   modal.classList.remove("is-open");
   document.body.classList.remove("modal-open");
+  setPageInert(false);
   document.body.style.top = "";
   restoreScrollY(y);
   if (trigger && document.contains(trigger)) {
@@ -596,17 +629,14 @@ document.querySelectorAll("[data-close-modal]").forEach((el) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (projectModal.classList.contains("is-open") && activeProject) {
-    if (e.key === "ArrowLeft") {
+  if (projectModal.classList.contains("is-open") && !e.target.closest("video")) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
-      const next = (activeMediaIndex - 1 + activeProject.images.length) % activeProject.images.length;
-      setGalleryMedia(activeProject, next);
+      setGalleryMedia(activeMediaIndex + (e.key === "ArrowRight" ? 1 : -1));
       return;
     }
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      const next = (activeMediaIndex + 1) % activeProject.images.length;
-      setGalleryMedia(activeProject, next);
+    if (e.key === "Escape" && projectDialog.classList.contains("is-zoomed")) {
+      setZoom(false);
       return;
     }
   }
