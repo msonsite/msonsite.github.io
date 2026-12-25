@@ -1,6 +1,6 @@
 /* ==========================================================================
    M&S Onsite Portfolio Styles
-   Brand: primary #417580 | dark #2d5159 | light #5a9aa8
+   Logo: #417580 | web: primary #0b6e78 | dark #0b3a42 | mint #c9eae7
    ========================================================================== */
 
 @font-face { font-family: "Figtree"; src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
@@ -9,15 +9,19 @@
 @font-face { font-family: "Syne"; src: url("../fonts/syne-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20AD-20C0; }
 
 :root {
-  --brand: #417580;
-  --brand-dark: #2d5159;
-  --brand-light: #5a9aa8;
-  --brand-soft: #e8f2f4;
-  --ink: #1a2a2e;
+  --band: #c9eae7;
+  --band-text: #0b3a42;
+  --band-muted: #25545b;
+  --band-line: rgba(11, 58, 66, 0.24);
+  --brand: #0b6e78;
+  --brand-dark: #0b3a42;
+  --brand-light: #2f949d;
+  --brand-soft: #d3eeeb;
+  --ink: #0a2429;
   --ink-muted: #4a5c61;
   --ink-faint: #5c6f74;
-  --paper: #f7fafb;
-  --paper-warm: #f0f5f6;
+  --paper: #ffffff;
+  --paper-warm: #f1f8f7;
   --white: #ffffff;
   --line: rgba(45, 81, 89, 0.12);
   --line-strong: rgba(45, 81, 89, 0.22);
@@ -1809,8 +1813,8 @@ ul {
 
 .compare {
   padding: var(--section) 0;
-  background: var(--brand-dark);
-  color: var(--white);
+  background: var(--band);
+  color: var(--band-text);
 }
 
 .compare-layout {
@@ -1821,21 +1825,21 @@ ul {
 }
 
 .compare .section-title {
-  color: var(--white);
+  color: var(--band-text);
   font-size: clamp(1.75rem, 2.5vw, 2.05rem);
   line-height: 1.15;
   text-wrap: wrap;
 }
 
 .compare .section-lead {
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--band-muted);
 }
 
 .compare-tabs {
   display: flex;
   flex-direction: column;
   margin: 1.75rem 0 1.35rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 1px solid var(--band-line);
 }
 
 .compare-tab {
@@ -1843,26 +1847,26 @@ ul {
   padding: 0.6rem 0;
   font-weight: 600;
   text-align: left;
-  color: rgba(255, 255, 255, 0.76);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--band-muted);
+  border-bottom: 1px solid var(--band-line);
   transition: color 0.2s, padding 0.3s var(--ease);
 }
 
 .compare-tab:hover {
-  color: var(--white);
+  color: var(--band-text);
 }
 
 .compare-tab.is-active {
-  color: var(--white);
+  color: var(--band-text);
   padding-left: 0.9rem;
-  box-shadow: inset 3px 0 0 var(--white);
+  box-shadow: inset 3px 0 0 var(--band-text);
 }
 
 .compare-caption {
   min-height: 4.8em;
   font-size: 0.98rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--band-muted);
 }
 
 .ba-slider {
@@ -1879,7 +1883,7 @@ ul {
 }
 
 .ba-slider:focus-visible {
-  outline-color: var(--white);
+  outline-color: var(--band-text);
 }
 
 .ba-layer {
@@ -1905,6 +1909,7 @@ ul {
   padding: 0.3rem 0.7rem;
   font-size: 0.9rem;
   font-weight: 600;
+  color: var(--white);
   background: rgba(26, 42, 46, 0.86);
   border-radius: var(--radius);
   pointer-events: none;
@@ -1977,7 +1982,7 @@ ul {
 
   .compare-tab.is-active {
     padding-left: 0;
-    box-shadow: inset 0 -3px 0 var(--white);
+    box-shadow: inset 0 -3px 0 var(--band-text);
   }
 
   .compare-copy {
