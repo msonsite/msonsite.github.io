@@ -337,7 +337,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* --------------------------------------------------------------------------
-   Hero-video, WhatsApp-knop en LinkedIn
+   Hero-video en WhatsApp-knop
    -------------------------------------------------------------------------- */
 
 const heroVideo = document.querySelector(".hero-media video");
@@ -358,21 +358,6 @@ if (waFloat) {
     { threshold: 0.25 }
   );
   document.querySelectorAll(".hero, .contact").forEach((s) => waObserver.observe(s));
-}
-
-/* LinkedIn plaatst cookies: de post laadt pas na een klik van de bezoeker */
-const linkedInLoad = document.getElementById("linkedin-load");
-if (linkedInLoad) {
-  linkedInLoad.addEventListener("click", () => {
-    const frame = document.getElementById("linkedin-frame");
-    const iframe = document.createElement("iframe");
-    iframe.src = frame.dataset.src;
-    iframe.title = "LinkedIn-post van M&S Onsite";
-    iframe.allowFullscreen = true;
-    frame.replaceChildren(iframe);
-    frame.hidden = false;
-    linkedInLoad.hidden = true;
-  });
 }
 
 /* --------------------------------------------------------------------------
