@@ -498,9 +498,22 @@ if (dienstPicker) {
   };
 
   diensten.forEach((dienst) => {
-    dienst.querySelector(".dienst-tab").addEventListener("click", () => {
-      /* Een open dienst mag weer dicht */
+    const tab = dienst.querySelector(".dienst-tab");
+    tab.addEventListener("click", () => {
+      /* Als een dienst erboven dichtklapt, schuift alles omhoog. Daarom houden we
+         de aangetikte knop op dezelfde plek op het scherm. */
+      const before = tab.getBoundingClientRect().top;
       openDienst(dienst, { allowClose: true });
+      const after = tab.getBoundingClientRect().top;
+      if (Math.abs(after - before) > 1) {
+        /* Direct corrigeren, zonder de smooth-scroll van de pagina.
+           (behavior: "instant" kennen oudere Safari's niet, dus via de stijl.) */
+        const root = document.documentElement;
+        const prev = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(0, window.scrollY + (after - before));
+        root.style.scrollBehavior = prev;
+      }
     });
   });
 
