@@ -473,6 +473,49 @@ document.querySelectorAll("[data-show-projects]").forEach((link) => {
   });
 });
 
+/* --------------------------------------------------------------------------
+   Diensten: uitklaplijst op gsm; op desktop zijn alle diensten zichtbaar via CSS
+   -------------------------------------------------------------------------- */
+
+const dienstPicker = document.getElementById("diensten-picker");
+if (dienstPicker) {
+  const diensten = [...dienstPicker.querySelectorAll(".dienst")];
+  const mobileQuery = window.matchMedia("(max-width: 860px)");
+
+  const setOpen = (dienst, open) => {
+    dienst.classList.toggle("is-open", open);
+    dienst.querySelector(".dienst-tab").setAttribute("aria-expanded", String(open));
+    dienst.querySelector(".dienst-panel").hidden = !open;
+  };
+
+  const openDienst = (target, { allowClose = false } = {}) => {
+    const wasOpen = target.classList.contains("is-open");
+    if (wasOpen && allowClose) {
+      setOpen(target, false);
+      return;
+    }
+    diensten.forEach((d) => setOpen(d, d === target));
+  };
+
+  diensten.forEach((dienst) => {
+    dienst.querySelector(".dienst-tab").addEventListener("click", () => {
+      /* Een open dienst mag weer dicht */
+      openDienst(dienst, { allowClose: true });
+    });
+  });
+
+  /* Links naar #inspecties enz. openen op gsm meteen de juiste dienst
+     (op desktop zijn alle diensten zichtbaar en springt de browser zelf) */
+  const openFromHash = () => {
+    const target = diensten.find((d) => `#${d.id}` === window.location.hash);
+    if (!target) return;
+    openDienst(target);
+    if (mobileQuery.matches) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  };
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+}
+
 
 /* --------------------------------------------------------------------------
    Project modal
@@ -700,7 +743,7 @@ const comparePairs = {
   water: {
     before: "images/web/project-5/2024-02-29-origineel.webp",
     after: "images/web/project-5/2024-04-22-origineel.webp",
-    zoom: 1.28,
+    zoom: 1.4,
     origin: "38% 45%",
     beforeLabel: "Februari",
     afterLabel: "April",
@@ -719,7 +762,7 @@ const comparePairs = {
     before: "images/web/project-5/2024-02-29-origineel.webp",
     after: "images/web/project-5/2024-02-29-opmeting.webp",
     start: 34,
-    zoom: 1.28,
+    zoom: 1.4,
     origin: "38% 45%",
     beforeLabel: "Luchtbeeld",
     afterLabel: "Analyse",
@@ -742,6 +785,16 @@ function setBaPosition(pct) {
   baBefore.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
   baHandle.style.left = `${clamped}%`;
   baSlider.setAttribute("aria-valuenow", String(Math.round(clamped)));
+  /* Label verbergen zodra de lijn (met greep) het label raakt */
+  const x = (baSlider.clientWidth * clamped) / 100;
+  const gap = 24;
+  if (baLabelBefore) {
+    const right = baLabelBefore.offsetLeft + baLabelBefore.offsetWidth;
+    baLabelBefore.classList.toggle("is-hidden", x < right + gap);
+  }
+  if (baLabelAfter) {
+    baLabelAfter.classList.toggle("is-hidden", x > baLabelAfter.offsetLeft - gap);
+  }
 }
 
 function loadComparePair(key) {
@@ -776,21 +829,63 @@ if (baSlider) {
   }
 
   /* Pointer events: horizontaal slepen, verticaal scrollen blijft werken op gsm */
+  let hintFrame = null;
+  const stopHint = () => {
+    if (hintFrame) cancelAnimationFrame(hintFrame);
+    hintFrame = null;
+  };
+
   baSlider.addEventListener("pointerdown", (e) => {
     if (e.button !== 0) return;
+    stopHint();
     baSlider.setPointerCapture(e.pointerId);
+    baSlider.classList.add("is-dragging");
     setBaPosition(pctFromEvent(e));
   });
   baSlider.addEventListener("pointermove", (e) => {
     if (baSlider.hasPointerCapture(e.pointerId)) setBaPosition(pctFromEvent(e));
   });
+  const endDrag = () => baSlider.classList.remove("is-dragging");
+  baSlider.addEventListener("pointerup", endDrag);
+  baSlider.addEventListener("pointercancel", endDrag);
 
   baSlider.addEventListener("keydown", (e) => {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    e.preventDefault();
     const current = parseFloat(baHandle.style.left) || 50;
-    setBaPosition(current + (e.key === "ArrowRight" ? 4 : -4));
+    const step = e.shiftKey ? 10 : 4;
+    let next = null;
+    if (e.key === "ArrowRight") next = current + step;
+    else if (e.key === "ArrowLeft") next = current - step;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = 100;
+    if (next === null) return;
+    e.preventDefault();
+    stopHint();
+    setBaPosition(next);
   });
+
+  /* Eenmalige hint: de lijn wiebelt kort zodra de slider in beeld komt */
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const hintObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        hintObserver.disconnect();
+        const start = parseFloat(baHandle.style.left) || 50;
+        const t0 = performance.now();
+        const duration = 1400;
+        const tick = (now) => {
+          const t = Math.min((now - t0) / duration, 1);
+          /* Gedempte sinus: heen, terug, rust */
+          const offset = Math.sin(t * Math.PI * 2) * 9 * (1 - t);
+          setBaPosition(start + offset);
+          hintFrame = t < 1 ? requestAnimationFrame(tick) : null;
+        };
+        setTimeout(() => { hintFrame = requestAnimationFrame(tick); }, 350);
+      },
+      { threshold: 0.6 }
+    );
+    hintObserver.observe(baSlider);
+  }
 }
 
 document.querySelectorAll(".compare-tab").forEach((btn) => {
