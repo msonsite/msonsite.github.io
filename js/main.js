@@ -482,32 +482,10 @@ if (dienstPicker) {
     dienst.querySelector(".dienst-panel").hidden = !open;
   };
 
-  const openDienst = (target, { allowClose = false } = {}) => {
-    const wasOpen = target.classList.contains("is-open");
-    if (wasOpen && allowClose) {
-      setOpen(target, false);
-      return;
-    }
-    diensten.forEach((d) => setOpen(d, d === target));
-  };
-
+  /* Elke dienst klapt apart open en dicht, de andere blijven zoals ze zijn */
   diensten.forEach((dienst) => {
-    const tab = dienst.querySelector(".dienst-tab");
-    tab.addEventListener("click", () => {
-      /* Als een dienst erboven dichtklapt, schuift alles omhoog. Daarom houden we
-         de aangetikte knop op dezelfde plek op het scherm. */
-      const before = tab.getBoundingClientRect().top;
-      openDienst(dienst, { allowClose: true });
-      const after = tab.getBoundingClientRect().top;
-      if (Math.abs(after - before) > 1) {
-        /* Direct corrigeren, zonder de smooth-scroll van de pagina.
-           (behavior: "instant" kennen oudere Safari's niet, dus via de stijl.) */
-        const root = document.documentElement;
-        const prev = root.style.scrollBehavior;
-        root.style.scrollBehavior = "auto";
-        window.scrollTo(0, window.scrollY + (after - before));
-        root.style.scrollBehavior = prev;
-      }
+    dienst.querySelector(".dienst-tab").addEventListener("click", () => {
+      setOpen(dienst, !dienst.classList.contains("is-open"));
     });
   });
 
@@ -516,7 +494,7 @@ if (dienstPicker) {
   const openFromHash = () => {
     const target = diensten.find((d) => `#${d.id}` === window.location.hash);
     if (!target) return;
-    openDienst(target);
+    setOpen(target, true);
     if (mobileQuery.matches) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
   };
   openFromHash();
