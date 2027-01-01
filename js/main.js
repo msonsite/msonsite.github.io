@@ -697,8 +697,8 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-document.getElementById("open-cert").addEventListener("click", () => {
-  openModal(certModal);
+document.querySelectorAll("[data-open-cert]").forEach((btn) => {
+  btn.addEventListener("click", () => openModal(certModal));
 });
 
 /* --------------------------------------------------------------------------
