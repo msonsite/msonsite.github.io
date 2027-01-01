@@ -2337,17 +2337,18 @@ ul {
   background: var(--white);
 }
 
-/* Partners: per sector een rij, logo's in één rustige tint */
-.partner-groups {
-  border-top: 1px solid var(--line-strong);
-}
+/* Partners: per sector een rij, enkel witruimte tussen de logo's */
 
 .partner-group {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
   align-items: center;
   gap: 1.5rem;
-  border-bottom: 1px solid var(--line-strong);
+  padding: 1.5rem 0;
+}
+
+.partner-group + .partner-group {
+  border-top: 1px solid var(--line);
 }
 
 .partner-group-title {
@@ -2367,19 +2368,15 @@ ul {
   display: grid;
   place-items: center;
   height: 112px;
-  padding: 0 0.9rem;
+  padding: 0 0.5rem;
 }
 
-.partners li {
-  border-left: 1px solid var(--line);
-}
-
-/* Optisch gelijke grootte: brede logo's mogen breder, vierkante minder hoog */
+/* Optisch gelijke grootte: elk logo krijgt evenveel oppervlakte.
+   --w = wortel van breedte/hoogte, staat per logo in de HTML */
 .partners img {
-  width: auto;
+  width: calc(var(--logo, 72px) * var(--w, 1));
   height: auto;
-  max-width: min(100%, 132px);
-  max-height: 52px;
+  max-width: 100%;
 }
 
 /* Werkgebied: tekst links, kaart rechts */
@@ -2469,8 +2466,16 @@ ul {
 @media (max-width: 1000px) {
   .partner-group {
     grid-template-columns: 1fr;
-    gap: 0;
-    padding-top: 1.25rem;
+    gap: 0.75rem;
+  }
+
+  .partner-group:first-child {
+    padding-top: 0;
+  }
+
+  .partner-group-title {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
   }
 
   .partners {
@@ -2478,20 +2483,11 @@ ul {
   }
 
   .partners li {
-    height: 92px;
-  }
-
-  .partners li:nth-child(3n + 1) {
-    border-left: none;
-  }
-
-  .partners li:nth-child(n + 4) {
-    border-top: 1px solid var(--line);
+    height: 96px;
   }
 
   .partners img {
-    max-width: min(100%, 112px);
-    max-height: 44px;
+    --logo: 60px;
   }
 
   .countries {

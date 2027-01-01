@@ -37,7 +37,7 @@ const projects = [
     location: "Houthulst, België",
     categories: ["Opmetingen"],
     description:
-      "Hoeveel zand ligt er nu eigenlijk op die hoop? In plaats van dagenlang met meetstokken rondlopen, vlogen we er even overheen. Binnen een paar uur had de klant een nauwkeurig 3D-model met exacte volumes. Transport kon direct gepland worden, zonder giswerk.",
+      "Hoeveel zand ligt er nu eigenlijk op die hoop? In plaats van dagenlang met meetstokken rondlopen, vlogen we er even overheen. Binnen een paar uur had de klant een nauwkeurig 3D-model met exacte volumes. Zo wist de klant hoeveel m³ er af te voeren was en kon het transport meteen gepland worden.",
     tasks: [
       "Over het materiaal vliegen en honderden foto's maken",
       "Die foto's verwerken tot een nauwkeurige 3D-puntenwolk",
@@ -763,7 +763,7 @@ const comparePairs = {
     beforeLabel: "Begin",
     afterLabel: "Eind",
     caption:
-      "Bodemsanering in Sint-Truiden: van beginsituatie tot eindresultaat. Duidelijke voortgang vanaf dezelfde hoogte.",
+      "Bodemsanering in Sint-Truiden, voor en na. We vlogen er ongeveer maandelijks, zodat de aannemer per zone kon zien wat al afgegraven was.",
   },
   analyse: {
     before: "images/web/project-5/2024-02-29-origineel.webp",
