@@ -1194,18 +1194,6 @@ ul {
   transform: scale(1.04);
 }
 
-.project-card-count {
-  position: absolute;
-  left: 0.6rem;
-  bottom: 0.6rem;
-  padding: 0.15rem 0.55rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--white);
-  background: rgba(10, 36, 41, 0.84);
-  border-radius: var(--radius);
-}
-
 .project-card h3 {
   margin-top: 0.85rem;
   font-size: 1.15rem;
@@ -1305,10 +1293,6 @@ ul {
   .project-card-media {
     grid-row: 1 / -1;
     align-self: start;
-  }
-
-  .project-card-count {
-    display: none;
   }
 
   .project-card h3 {

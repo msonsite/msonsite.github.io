@@ -412,11 +412,6 @@ const PRICE_LINK =
 
 let visibleProjects = projects;
 
-function mediaLabel(p) {
-  const photos = `${p.images.length} foto's`;
-  return p.previewVideo ? `Video en ${photos}` : `${p.images.length} beelden`;
-}
-
 function renderProjects(filter) {
   visibleProjects = filter === "all" ? projects : projects.filter((p) => p.categories.includes(filter));
 
@@ -425,7 +420,6 @@ function renderProjects(filter) {
       <li class="project-card">
         <div class="project-card-media">
           <img src="${smallImg(p.preview || p.images[0])}" alt="" loading="lazy" decoding="async" width="720" height="540" />
-          <span class="project-card-count">${mediaLabel(p)}</span>
         </div>
         <h3><button type="button" data-project="${p.id}" aria-haspopup="dialog">${escapeHtml(p.title)}</button></h3>
         <p class="project-card-result">${escapeHtml(p.result)}</p>
